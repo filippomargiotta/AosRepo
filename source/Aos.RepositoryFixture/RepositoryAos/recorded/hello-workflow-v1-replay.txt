@@ -1,0 +1,9 @@
+# Captured on 2026-11-25 with the Release Aos.ReplayCli built from a4bf841 (.NET SDK 11.0.100).
+# The golden hello-workflow-v1 manifest had completedAtUtc moved forward by one minute and was re-signed
+# with the golden key; the event log was copied unchanged.
+command: Aos.ReplayCli --workflow hello --artifact-dir hello-workflow-v1-edited --hmac-key <golden key>
+exit: 1
+stdout: (empty)
+stderr:
+Mismatch: Manifest field integrity.manifestMac differs: expected "d2c871a9e655cf91e48a46e9a8868e6b6d930bf35a799f27458cfd4654aa303c", actual "5d07735be398033cf15817c5e413934e394bcca3d36839ec3bd517ca68f5ef64".
+Mismatch: Manifest field manifest.completedAtUtc differs: expected "2026-02-26T19:01:00+00:00", actual "2026-02-26T19:00:00+00:00".

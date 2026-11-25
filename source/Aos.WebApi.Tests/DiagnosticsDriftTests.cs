@@ -76,6 +76,60 @@ public sealed class DiagnosticsDriftTests
     }
 
     [Fact]
+    public void LoadReport_GatesOnCrossLevelOutcomeChangeButNotOnLatency()
+    {
+        var scenario = RepositoryDiagnosticsTests.Cases().Single(c => c.CaseId == "RDI-13");
+        var artifacts = RepositoryDiagnosticsTests.Run(scenario);
+        var good = DiagnosticsEvaluationRunner.Measure(scenario, artifacts, true, true);
+        var row = (good, DiagnosticsRepeatRunner.Signature(good, artifacts.Outcome));
+        var slow = good with { ToolDurationMs = good.ToolDurationMs * 10 + 50, PlannerOverheadMs = good.PlannerOverheadMs * 10 + 5 };
+        var slowRow = (slow, DiagnosticsRepeatRunner.Signature(slow, artifacts.Outcome));
+        DiagnosticsRepeatReport Level(int concurrency, (DiagnosticsCaseMetrics, string) r) => DiagnosticsRepeatRunner.Build("process-v1", 1, concurrency, [scenario],
+            new Dictionary<(int, string), (DiagnosticsCaseMetrics, string)> { [(1, scenario.CaseId)] = r }, 1, 0.5, 2) with { WallClockMs = 1000 * concurrency };
+
+        var latencyOnly = DiagnosticsLoadRunner.Build("process-v1", 1, 1, [Level(1, row), Level(8, slowRow)]);
+        Assert.True(latencyOnly.Passed, string.Join("; ", latencyOnly.GateChecks.Where(c => !c.Passed).Select(c => c.Detail)));
+        Assert.True(latencyOnly.Scaling.ToolP95Ratio > 1);
+        Assert.Equal(0.125, latencyOnly.Levels[1].RunsPerSecond);
+        Assert.True(latencyOnly.Scaling.ThroughputRatio < 1);
+        Assert.Contains("| 1/1 | 1/1 | 1/1 |", DiagnosticsLoadRunner.Markdown(latencyOnly));
+
+        var changed = good with { Confidence = 0.1 };
+        var outcomeChange = DiagnosticsLoadRunner.Build("process-v1", 1, 1,
+            [Level(1, row), Level(4, (changed, DiagnosticsRepeatRunner.Signature(changed, artifacts.Outcome)))]);
+        Assert.False(outcomeChange.Passed);
+        Assert.Equal(["RDI-13"], outcomeChange.UnstableAcrossLevels);
+        Assert.False(outcomeChange.GateChecks.Single(c => c.Name == "cross-level-stability").Passed);
+    }
+
+    [Theory]
+    [InlineData("1,2,4,8", true)]
+    [InlineData("4", true)]
+    [InlineData("2,1", false)]
+    [InlineData("1,1", false)]
+    [InlineData("0,2", false)]
+    [InlineData("", false)]
+    public void LoadLevels_MustBeDistinctAscendingAndBounded(string text, bool valid)
+    {
+        if (valid) Assert.NotEmpty(DiagnosticsLoadRunner.ParseLevels(text));
+        else Assert.ThrowsAny<Exception>(() => DiagnosticsLoadRunner.ParseLevels(text));
+    }
+
+    [ContainerFact]
+    public async Task ContainerBackend_LoadReportAcrossLevelsIsStable()
+    {
+        var dir = GoldenArtifactTestSupport.CreateTempDir("aos-november-load");
+        using var stdout = new StringWriter();
+        using var stderr = new StringWriter();
+        var result = await DiagnosticsLoadRunner.RunAsync(["--snapshot-dir", RepositoryDiagnosticsTests.SnapshotRoot, "--snapshot-dir-v2", RepositoryDiagnosticsTests.SnapshotRootV2,
+            "--snapshot-dir-aos", RepositoryDiagnosticsTests.SnapshotRootAos, "--cases-root", RepositoryDiagnosticsTests.CasesRoot, "--output-dir", dir,
+            "--hmac-key", GoldenArtifactTestSupport.GoldenHmacKey, "--executor", "container-v1", "--levels", "1,4", "--runs", "1"], stdout, stderr, CancellationToken.None);
+        Assert.True(result == 0, stdout + "\n" + stderr);
+        Assert.True(File.Exists(Path.Combine(dir, "load-report.md")));
+        Assert.True(File.Exists(Path.Combine(dir, "c4", "repeat-report.json")));
+    }
+
+    [Fact]
     public void Signature_IgnoresRunIdsAndTimingButNotTheDiagnosis()
     {
         var scenario = RepositoryDiagnosticsTests.Cases().Single(c => c.CaseId == "RDI-01");
@@ -95,7 +149,7 @@ public sealed class DiagnosticsDriftTests
         using var stdout = new StringWriter();
         using var stderr = new StringWriter();
         var result = await DiagnosticsRepeatRunner.RunAsync(["--snapshot-dir", RepositoryDiagnosticsTests.SnapshotRoot, "--snapshot-dir-v2", RepositoryDiagnosticsTests.SnapshotRootV2,
-            "--cases-root", RepositoryDiagnosticsTests.CasesRoot, "--output-dir", dir, "--hmac-key", GoldenArtifactTestSupport.GoldenHmacKey,
+            "--snapshot-dir-aos", RepositoryDiagnosticsTests.SnapshotRootAos, "--cases-root", RepositoryDiagnosticsTests.CasesRoot, "--output-dir", dir, "--hmac-key", GoldenArtifactTestSupport.GoldenHmacKey,
             "--executor", "container-v1", "--runs", "3", "--concurrency", "4"], stdout, stderr, CancellationToken.None);
         Assert.True(result == 0, stdout + "\n" + stderr);
         Assert.True(File.Exists(Path.Combine(dir, "repeat-report.json")));

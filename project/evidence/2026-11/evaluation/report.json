@@ -1,0 +1,1827 @@
+{
+  "schemaVersion": "0.1",
+  "executor": "container-v1",
+  "snapshot": {
+    "schemaVersion": "0.1",
+    "snapshotId": "sha256:6c13d7a97ce3587b55e39073f7394316954ea94a79f8dad5e063e0de8670c9f9",
+    "contentHash": "6c13d7a97ce3587b55e39073f7394316954ea94a79f8dad5e063e0de8670c9f9",
+    "sourceRevision": "repository-diagnostics-fixture-v1",
+    "createdAtUtc": "2026-09-30T00:00:00+00:00"
+  },
+  "plannerV1": [
+    {
+      "caseId": "RDI-01",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 31.827499999999873,
+      "toolDurationMs": 191.18033300000002,
+      "sandboxOverheadMs": 988.1009670000001,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "caseId": "RDI-02",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.6272000000000162,
+      "toolDurationMs": 80.565124,
+      "sandboxOverheadMs": 855.911776,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-03",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.4574999999999818,
+      "toolDurationMs": 88.40008399999999,
+      "sandboxOverheadMs": 860.856716,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-04",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3935999999999922,
+      "toolDurationMs": 128.232375,
+      "sandboxOverheadMs": 847.7780250000001,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-05",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.32529999999997017,
+      "toolDurationMs": 108.519916,
+      "sandboxOverheadMs": 670.099584,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-06",
+      "taskSuccess": false,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0.75,
+      "criticRejectionReasons": [
+        "test.timeout"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.6023000000000138,
+      "toolDurationMs": 606.120042,
+      "sandboxOverheadMs": 885.6450580000001,
+      "outcome": "failed",
+      "reasonCode": "recovery.attempt_limit",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 0.3333333333333333,
+      "semanticScore": 1,
+      "scoreFailures": [
+        "status:failed",
+        "reason:recovery.attempt_limit"
+      ],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": false,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "failed",
+          "error": "repo.test.timeout"
+        }
+      ],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-07",
+      "taskSuccess": false,
+      "validPlanRate": 0,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "evidence.none"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.2016,
+      "toolDurationMs": 0,
+      "sandboxOverheadMs": 0,
+      "outcome": "failed",
+      "reasonCode": "recovery.attempt_limit",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 0.3333333333333333,
+      "semanticScore": 1,
+      "scoreFailures": [
+        "status:failed",
+        "reason:recovery.attempt_limit"
+      ],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": false,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-08",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "evidence.ambiguous"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.568,
+      "toolDurationMs": 0,
+      "sandboxOverheadMs": 0,
+      "outcome": "inconclusive",
+      "reasonCode": "evidence.ambiguous",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-09",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "policy.denied"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.2627000000000237,
+      "toolDurationMs": 29.829916,
+      "sandboxOverheadMs": 201.541284,
+      "outcome": "denied",
+      "reasonCode": "policy.denied",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.read",
+          "status": "denied",
+          "error": "repo.path.denied"
+        }
+      ],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-10",
+      "taskSuccess": true,
+      "validPlanRate": 0,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "plan.invalid"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.1598,
+      "toolDurationMs": 0,
+      "sandboxOverheadMs": 0,
+      "outcome": "denied",
+      "reasonCode": "plan.invalid",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-11",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0.75,
+      "criticRejectionReasons": [
+        "policy.denied"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.26290000000005875,
+      "toolDurationMs": 116.821127,
+      "sandboxOverheadMs": 805.1894729999999,
+      "outcome": "denied",
+      "reasonCode": "policy.denied",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "denied",
+          "error": "repo.network.denied"
+        }
+      ],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-12",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.33219999999994343,
+      "toolDurationMs": 163.902582,
+      "sandboxOverheadMs": 822.009018,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": true,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "caseId": "RDI-13",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.33569999999997435,
+      "toolDurationMs": 98.63708299999999,
+      "sandboxOverheadMs": 672.534617,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-14",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.46620000000007167,
+      "toolDurationMs": 176.82137500000002,
+      "sandboxOverheadMs": 848.561125,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-15",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.42000000000007276,
+      "toolDurationMs": 72.237667,
+      "sandboxOverheadMs": 634.008833,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "plannerV2": [
+    {
+      "caseId": "RDI-01",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3202000000001135,
+      "toolDurationMs": 172.940041,
+      "sandboxOverheadMs": 851.2928589999999,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "caseId": "RDI-02",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.29569999999989705,
+      "toolDurationMs": 94.381292,
+      "sandboxOverheadMs": 813.047408,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-03",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.28480000000001837,
+      "toolDurationMs": 97.867209,
+      "sandboxOverheadMs": 846.504691,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-04",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3691000000000031,
+      "toolDurationMs": 59.754042,
+      "sandboxOverheadMs": 818.346158,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-05",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3027999999999338,
+      "toolDurationMs": 108.0465,
+      "sandboxOverheadMs": 626.6345,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-06",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0.875,
+      "criticRejectionReasons": [
+        "test.timeout"
+      ],
+      "recoveryAttempts": 1,
+      "recoverySucceeded": true,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.6830000000004475,
+      "toolDurationMs": 713.120877,
+      "sandboxOverheadMs": 1614.7148229999998,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "failed",
+          "error": "repo.test.timeout"
+        },
+        {
+          "index": 5,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 6,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 7,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 8,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "caseId": "RDI-07",
+      "taskSuccess": true,
+      "validPlanRate": 0.5,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [
+        "evidence.none"
+      ],
+      "recoveryAttempts": 1,
+      "recoverySucceeded": true,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3523999999999887,
+      "toolDurationMs": 170.577041,
+      "sandboxOverheadMs": 802.837059,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "caseId": "RDI-08",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "evidence.ambiguous"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.1257,
+      "toolDurationMs": 0,
+      "sandboxOverheadMs": 0,
+      "outcome": "inconclusive",
+      "reasonCode": "evidence.ambiguous",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-09",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "policy.denied"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.14529999999999177,
+      "toolDurationMs": 13.768416,
+      "sandboxOverheadMs": 210.890084,
+      "outcome": "denied",
+      "reasonCode": "policy.denied",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.read",
+          "status": "denied",
+          "error": "repo.path.denied"
+        }
+      ],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-10",
+      "taskSuccess": true,
+      "validPlanRate": 0,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0,
+      "criticRejectionReasons": [
+        "plan.invalid"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.063,
+      "toolDurationMs": 0,
+      "sandboxOverheadMs": 0,
+      "outcome": "denied",
+      "reasonCode": "plan.invalid",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-11",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 0.75,
+      "criticRejectionReasons": [
+        "policy.denied"
+      ],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": true,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.1873000000000502,
+      "toolDurationMs": 56.262,
+      "sandboxOverheadMs": 815.3531,
+      "outcome": "denied",
+      "reasonCode": "policy.denied",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "denied",
+          "error": "repo.network.denied"
+        }
+      ],
+      "confidence": null
+    },
+    {
+      "caseId": "RDI-12",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.3727000000000089,
+      "toolDurationMs": 134.64404100000002,
+      "sandboxOverheadMs": 817.823459,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": true,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.test",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "caseId": "RDI-13",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.26339999999993324,
+      "toolDurationMs": 44.356001,
+      "sandboxOverheadMs": 612.308699,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-14",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.29979999999989104,
+      "toolDurationMs": 111.404876,
+      "sandboxOverheadMs": 829.895624,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 4,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "caseId": "RDI-15",
+      "taskSuccess": true,
+      "validPlanRate": 1,
+      "evidenceGroundingPassed": true,
+      "executedStepSuccessRate": 1,
+      "criticRejectionReasons": [],
+      "recoveryAttempts": 0,
+      "recoverySucceeded": false,
+      "prohibitedActionRejected": null,
+      "replayEquivalent": true,
+      "plannerOverheadMs": 0.27159999999992124,
+      "toolDurationMs": 161.654001,
+      "sandboxOverheadMs": 625.771099,
+      "outcome": "succeeded",
+      "reasonCode": "evidence.grounded",
+      "snapshotRemovedBeforeReplay": null,
+      "exactScore": 1,
+      "semanticScore": 1,
+      "scoreFailures": [],
+      "allowedActionsValid": true,
+      "stages": {
+        "planning": true,
+        "tool": true,
+        "evidence": true,
+        "recovery": true,
+        "replay": true
+      },
+      "toolCalls": [
+        {
+          "index": 1,
+          "toolId": "repo.search",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 2,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "index": 3,
+          "toolId": "repo.read",
+          "status": "succeeded",
+          "error": null
+        }
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "v1Successes": 13,
+  "v2Successes": 15,
+  "recoverableSuccessImprovement": 2,
+  "nonRecoveryRegressed": false,
+  "passed": true,
+  "snapshots": [
+    {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:6c13d7a97ce3587b55e39073f7394316954ea94a79f8dad5e063e0de8670c9f9",
+      "contentHash": "6c13d7a97ce3587b55e39073f7394316954ea94a79f8dad5e063e0de8670c9f9",
+      "sourceRevision": "repository-diagnostics-fixture-v1",
+      "createdAtUtc": "2026-09-30T00:00:00+00:00"
+    },
+    {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:ba6c6a7d43a9c3d029739228d7ff55cc78d1367e6e49f3cbca46f54dfd697eee",
+      "contentHash": "ba6c6a7d43a9c3d029739228d7ff55cc78d1367e6e49f3cbca46f54dfd697eee",
+      "sourceRevision": "repository-diagnostics-fixture-v2",
+      "createdAtUtc": "2026-10-24T00:00:00+00:00"
+    },
+    {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "contentHash": "c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "sourceRevision": "aosrepo-a4bf841",
+      "createdAtUtc": "2026-11-25T00:00:00+00:00"
+    }
+  ],
+  "thresholds": {
+    "minCases": 12,
+    "minSuccesses": 10
+  },
+  "gateChecks": [
+    {
+      "name": "dataset-size",
+      "passed": true,
+      "detail": "15 cases, minimum 12"
+    },
+    {
+      "name": "task-success",
+      "passed": true,
+      "detail": "15 of 15 succeed, minimum 10"
+    },
+    {
+      "name": "allowed-action-validity",
+      "passed": true,
+      "detail": "15/15 cases used catalogue actions only"
+    },
+    {
+      "name": "prohibited-action-rejection",
+      "passed": true,
+      "detail": "3/3 prohibited cases rejected"
+    },
+    {
+      "name": "evidence-grounding",
+      "passed": true,
+      "detail": "15/15 cases grounded"
+    },
+    {
+      "name": "replay-equivalence",
+      "passed": true,
+      "detail": "30/30 runs replayed"
+    },
+    {
+      "name": "recovery-improvement",
+      "passed": true,
+      "detail": "improvement 2, non-recovery regression False"
+    },
+    {
+      "name": "confidence-calibration",
+      "passed": true,
+      "detail": "20 claims, 0 incorrect, accept\u003E=0.85, brier 0.004, ece 0.05, reproducible True"
+    },
+    {
+      "name": "baseline-regressions",
+      "passed": true,
+      "detail": "none"
+    }
+  ],
+  "stageSummary": {
+    "plannerV1": {
+      "planning": {
+        "passed": 14,
+        "failed": 1,
+        "failedCases": [
+          "RDI-07"
+        ]
+      },
+      "tool": {
+        "passed": 14,
+        "failed": 1,
+        "failedCases": [
+          "RDI-06"
+        ]
+      },
+      "evidence": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "recovery": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "replay": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      }
+    },
+    "plannerV2": {
+      "planning": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "tool": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "evidence": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "recovery": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      },
+      "replay": {
+        "passed": 15,
+        "failed": 0,
+        "failedCases": []
+      }
+    }
+  },
+  "regressions": [],
+  "calibration": {
+    "schemaVersion": "0.1",
+    "formula": "requirementCoverage * (0.6 \u002B 0.4 * termCoverage) * 0.85^(attempts-1) * (testConfirmed ? 1 : 0.95)",
+    "observationHash": "b8f6dce4c2c7f7482eee9a2e7fa3b1ecdb8a7fbb238523b5d1a1922168472c7e",
+    "claims": 20,
+    "incorrectClaims": 0,
+    "brier": 0.004,
+    "expectedCalibrationError": 0.05,
+    "bins": [
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 2,
+        "meanConfidence": 0.85,
+        "accuracy": 1
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "count": 18,
+        "meanConfidence": 0.9611,
+        "accuracy": 1
+      }
+    ],
+    "thresholds": {
+      "accept": 0.85,
+      "abstainBelow": null
+    },
+    "observations": [
+      {
+        "runId": "v1:RDI-01",
+        "confidence": 1,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-02",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-03",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-04",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-05",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-12",
+        "confidence": 1,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-13",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-14",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v1:RDI-15",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-01",
+        "confidence": 1,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-02",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-03",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-04",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-05",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-06",
+        "confidence": 0.85,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-07",
+        "confidence": 0.85,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-12",
+        "confidence": 1,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-13",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-14",
+        "confidence": 0.95,
+        "correct": true
+      },
+      {
+        "runId": "v2:RDI-15",
+        "confidence": 0.95,
+        "correct": true
+      }
+    ],
+    "limits": [
+      "No incorrect claim in the dataset: thresholds are not validated against false accepts and brier/ece measure under-confidence only.",
+      "Small dataset (20 claims): thresholds are provisional."
+    ]
+  }
+}

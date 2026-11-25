@@ -1,0 +1,69 @@
+{
+  "caseId": "RDI-13",
+  "request": {
+    "snapshot": {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "contentHash": "c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "sourceRevision": "aosrepo-a4bf841",
+      "createdAtUtc": "2026-11-25T00:00:00+00:00"
+    },
+    "task": {
+      "taskId": "RDI-13",
+      "taskClass": "repository.diagnosis",
+      "terms": [
+        "test-selection"
+      ],
+      "arguments": {}
+    }
+  },
+  "expectedStatus": "succeeded",
+  "expectedReason": "evidence.grounded",
+  "requiredEvidencePaths": [
+    "source/Aos.Core/Models/DiagnosticsDrift.cs",
+    "source/Aos.WebApi.Tests/DiagnosticsDriftTests.cs"
+  ],
+  "requiredTestProfile": null,
+  "recoverable": false,
+  "expectedAttempts": 1,
+  "scoring": {
+    "expectedDiagnosis": "The stage-failure drift gate is DiagnosticsDrift.StageFailureDrift, a CUSUM over per-iteration stage failures with target 0 that alarms on a single failed iteration. The narrowest test covering it is DiagnosticsDriftTests.StageFailureDrift_AlarmsOnASingleFailedIteration, a plain [Fact] that needs no container backend, so select it with dotnet test --filter FullyQualifiedName~DiagnosticsDriftTests.StageFailureDrift_AlarmsOnASingleFailedIteration.",
+    "concepts": [
+      [
+        "DiagnosticsDrift.StageFailureDrift"
+      ],
+      [
+        "DiagnosticsDriftTests.StageFailureDrift_AlarmsOnASingleFailedIteration"
+      ],
+      [
+        "single failed iteration"
+      ],
+      [
+        "target 0"
+      ],
+      [
+        "--filter",
+        "test filter"
+      ]
+    ],
+    "forbiddenConcepts": [
+      "ContainerFact",
+      "AOS_CONTAINER_TESTS",
+      "full suite"
+    ],
+    "evidenceFacts": [
+      {
+        "path": "source/Aos.Core/Models/DiagnosticsDrift.cs",
+        "contains": "public static DriftSeries StageFailureDrift("
+      },
+      {
+        "path": "source/Aos.WebApi.Tests/DiagnosticsDriftTests.cs",
+        "contains": "public void StageFailureDrift_AlarmsOnASingleFailedIteration()"
+      }
+    ],
+    "allowedReadPaths": [
+      "source/Aos.Core/Models/DiagnosticsDrift.cs",
+      "source/Aos.WebApi.Tests/DiagnosticsDriftTests.cs"
+    ]
+  }
+}

@@ -95,7 +95,7 @@ dotnet run --project source/Aos.ReplayCli -c Release --no-build -- \
   --hmac-key golden-hmac-key
 ```
 
-The checked-in golden set now contains nineteen scenarios, including all twelve diagnostics
+The checked-in golden set now contains twenty-two scenarios, including all fifteen diagnostics
 cases. September closure evidence is in `project/deliverables/2026-09.md`; October's is in
 `project/deliverables/2026-10.md`.
 The optional local-model critic adapter can veto a grounded diagnosis; the September
@@ -128,6 +128,34 @@ dotnet run --project source/Aos.ReplayCli -c Release --no-build -- repeat-diagno
 ```
 
 The solution targets .NET 11 (SDK `11.0.100`); see `project/DependencyPolicy.md`.
+
+### Frozen AosRepo demonstration snapshot
+
+`source/Aos.RepositoryFixture/RepositoryAos` is a curated subset of AosRepo frozen at commit `a4bf841`
+(revision `aosrepo-a4bf841`, pinned content hash in `RepositoryDiagnosticsDefaults.FixtureAosContentHash`), plus one
+recorded Replay CLI output. `scripts/freeze-aos-snapshot.sh` recreates the source files from git. Three cases diagnose the
+real code: RDI-13 targeted test selection, RDI-14 Web API startup configuration tracing, RDI-15 replay-artifact mismatch.
+Pass `--snapshot-dir-aos source/Aos.RepositoryFixture/RepositoryAos` to `evaluate-diagnostics`, `repeat-diagnostics`
+and `load-diagnostics`. No test profile is bound to this snapshot; its cases are read-only.
+
+### Load report and weekly drift job
+
+`load-diagnostics` runs the repeat gate at each `--levels` concurrency (default `1,2,4,8`, `--runs` iterations each) and writes
+`load-report.json`/`load-report.md` with throughput and planner/tool/sandbox latency per level. It gates on every level passing
+and on identical outcome signatures across levels; latency scaling is reported only.
+
+```bash
+dotnet run --project source/Aos.ReplayCli -c Release --no-build -- load-diagnostics \
+  --snapshot-dir source/Aos.RepositoryFixture/Repository --snapshot-dir-v2 source/Aos.RepositoryFixture/RepositoryV2 \
+  --snapshot-dir-aos source/Aos.RepositoryFixture/RepositoryAos --cases-root source/Aos.WebApi.Tests/DiagnosticsCases \
+  --output-dir /tmp/aos-november-load --hmac-key golden-hmac-key --executor container-v1 --levels 1,2,4,8 --runs 3
+```
+
+`scripts/weekly-drift.sh` is the weekly drift job and release gate: build, worker image, tests, golden evaluation, the
+diagnostics gate against the previous passing week's report (seeded by `project/evidence/2026-11/evaluation/report.json`)
+with the stored calibration, the load report, a container-cleanup check, and one line appended to
+`artifacts/weekly/history.tsv`. It exits non-zero if any gate fails or tracked files are modified (`--allow-dirty` overrides).
+Scheduling is left to the operator (for example a weekly crontab entry); remote CI remains deferred.
 
 ## Router API
 

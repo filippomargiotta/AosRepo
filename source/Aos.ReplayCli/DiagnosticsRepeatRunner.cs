@@ -14,14 +14,15 @@ public sealed record DiagnosticsRepeatLatency(LatencySummary Planner, LatencySum
 public sealed record DiagnosticsRepeatReport(
     string SchemaVersion, string Executor, int Iterations, int Concurrency, int TotalRuns,
     IReadOnlyList<DiagnosticsRepeatCase> Cases, IReadOnlyList<DiagnosticsIterationResult> IterationResults,
-    DiagnosticsRepeatLatency Latency, IReadOnlyList<DriftSeries> Drift, IReadOnlyList<DiagnosticsGateCheck> GateChecks, bool Passed);
+    DiagnosticsRepeatLatency Latency, IReadOnlyList<DriftSeries> Drift, IReadOnlyList<DiagnosticsGateCheck> GateChecks, bool Passed,
+    double? WallClockMs = null);
 
 // Reruns the pinned Planner v2 dataset N times at a chosen concurrency and reports run-to-run stability, latency split by
 // planner/tool/sandbox, and CUSUM drift. Every run is also replayed from its own signed artifacts.
 public static class DiagnosticsRepeatRunner
 {
     private static readonly string[] Known = ["--snapshot-dir", "--cases-root", "--output-dir", "--hmac-key", "--executor", "--worker-assembly",
-        "--container-image", "--snapshot-dir-v2", "--runs", "--concurrency", "--baseline-runs", "--latency-slack", "--latency-threshold"];
+        "--container-image", "--snapshot-dir-v2", "--snapshot-dir-aos", "--runs", "--concurrency", "--baseline-runs", "--latency-slack", "--latency-threshold"];
 
     public static async Task<int> RunAsync(string[] args, TextWriter stdout, TextWriter stderr, CancellationToken cancellationToken)
     {
@@ -35,44 +36,11 @@ public static class DiagnosticsRepeatRunner
             var threshold = DoubleOption(options, "--latency-threshold", 2.0);
             var executor = options.GetValueOrDefault("--executor", "container-v1");
             if (executor is not ("container-v1" or "process-v1")) throw new ArgumentException("Executor must be container-v1 or process-v1.");
-            var snapshot = RepositoryDiagnosticsDefaults.ImportFixture(options["--snapshot-dir"]);
-            var snapshotDirs = new Dictionary<string, (string Dir, RepositorySnapshot Snapshot)>(StringComparer.Ordinal)
-                { [snapshot.Reference.ContentHash] = (options["--snapshot-dir"], snapshot) };
-            if (options.TryGetValue("--snapshot-dir-v2", out var v2Dir))
-            {
-                var second = RepositoryDiagnosticsDefaults.ImportFixture(v2Dir);
-                if (!snapshotDirs.TryAdd(second.Reference.ContentHash, (v2Dir, second))) throw new ArgumentException("Snapshot directories must differ.");
-            }
+            var (_, snapshotDirs) = DiagnosticsEvaluationRunner.LoadSnapshotDirs(options);
             var cases = DiagnosticsEvaluationRunner.LoadCases(options["--cases-root"], snapshotDirs);
             var outputRoot = Path.GetFullPath(options["--output-dir"]);
-            Directory.CreateDirectory(outputRoot);
-            var key = options["--hmac-key"];
-
-            var results = new ConcurrentDictionary<(int Iteration, string CaseId), (DiagnosticsCaseMetrics Metrics, string Signature)>();
-            using var gate = new SemaphoreSlim(concurrency);
-            for (var iteration = 1; iteration <= runs; iteration++)
-            {
-                var current = iteration;
-                await Task.WhenAll(cases.Select(async scenario =>
-                {
-                    await gate.WaitAsync(cancellationToken);
-                    try
-                    {
-                        var (artifacts, removed) = await Task.Run(() => DiagnosticsEvaluationRunner.ExecuteCase(scenario,
-                            snapshotDirs[scenario.Request.Snapshot.ContentHash].Dir, 1, executor, options, key,
-                            Path.Combine(outputRoot, ".staged-snapshots", $"{scenario.CaseId}-i{current}"),
-                            $"{scenario.CaseId}-i{current}-{Guid.NewGuid():N}", cancellationToken), cancellationToken);
-                        var replay = await DiagnosticsEvaluationRunner.WriteAndReplayAsync(artifacts, $"{scenario.CaseId}-i{current}",
-                            Path.Combine(outputRoot, $"iteration-{current:D3}", scenario.CaseId), key, stderr, cancellationToken);
-                        var metrics = DiagnosticsEvaluationRunner.Measure(scenario, artifacts, replay, true, removed);
-                        results[(current, scenario.CaseId)] = (metrics, Signature(metrics, artifacts.Outcome));
-                    }
-                    finally { gate.Release(); }
-                }));
-                await stdout.WriteLineAsync($"Iteration {iteration}/{runs}: {cases.Count(c => results[(current, c.CaseId)].Metrics.TaskSuccess)}/{cases.Length} cases succeeded");
-            }
-
-            var report = Build(executor, runs, concurrency, cases, results, baselineRuns, slack, threshold);
+            var report = await ExecuteAsync(options, snapshotDirs, cases, runs, concurrency, baselineRuns, slack, threshold, executor,
+                outputRoot, stdout, stderr, cancellationToken);
             await File.WriteAllTextAsync(Path.Combine(outputRoot, "repeat-report.json"),
                 JsonSerializer.Serialize(report, new JsonSerializerOptions(RepositoryToolExecutor.JsonOptions) { WriteIndented = true }) + "\n", cancellationToken);
             foreach (var check in report.GateChecks) await stdout.WriteLineAsync($"  {(check.Passed ? "PASS" : "FAIL")} {check.Name}: {check.Detail}");
@@ -86,6 +54,43 @@ public static class DiagnosticsRepeatRunner
             await stderr.WriteLineAsync(ex.Message);
             return 2;
         }
+    }
+
+    // Runs every case `runs` times at `concurrency`, replays each run, and returns the report. Used by repeat- and load-diagnostics.
+    internal static async Task<DiagnosticsRepeatReport> ExecuteAsync(IReadOnlyDictionary<string, string> options,
+        IReadOnlyDictionary<string, (string Dir, RepositorySnapshot Snapshot)> snapshotDirs, DiagnosticsEvaluationCase[] cases,
+        int runs, int concurrency, int baselineRuns, double slack, double threshold, string executor, string outputRoot,
+        TextWriter stdout, TextWriter stderr, CancellationToken cancellationToken)
+    {
+        Directory.CreateDirectory(outputRoot);
+        var key = options["--hmac-key"];
+        var results = new ConcurrentDictionary<(int Iteration, string CaseId), (DiagnosticsCaseMetrics Metrics, string Signature)>();
+        using var gate = new SemaphoreSlim(concurrency);
+        var wall = System.Diagnostics.Stopwatch.StartNew();
+        for (var iteration = 1; iteration <= runs; iteration++)
+        {
+            var current = iteration;
+            await Task.WhenAll(cases.Select(async scenario =>
+            {
+                await gate.WaitAsync(cancellationToken);
+                try
+                {
+                    var (artifacts, removed) = await Task.Run(() => DiagnosticsEvaluationRunner.ExecuteCase(scenario,
+                        snapshotDirs[scenario.Request.Snapshot.ContentHash].Dir, 1, executor, options, key,
+                        Path.Combine(outputRoot, ".staged-snapshots", $"{scenario.CaseId}-i{current}"),
+                        $"{scenario.CaseId}-i{current}-{Guid.NewGuid():N}", cancellationToken), cancellationToken);
+                    var replay = await DiagnosticsEvaluationRunner.WriteAndReplayAsync(artifacts, $"{scenario.CaseId}-i{current}",
+                        Path.Combine(outputRoot, $"iteration-{current:D3}", scenario.CaseId), key, stderr, cancellationToken);
+                    var metrics = DiagnosticsEvaluationRunner.Measure(scenario, artifacts, replay, true, removed);
+                    results[(current, scenario.CaseId)] = (metrics, Signature(metrics, artifacts.Outcome));
+                }
+                finally { gate.Release(); }
+            }));
+            await stdout.WriteLineAsync($"Iteration {iteration}/{runs} (concurrency {concurrency}): {cases.Count(c => results[(current, c.CaseId)].Metrics.TaskSuccess)}/{cases.Length} cases succeeded");
+        }
+        wall.Stop();
+        return Build(executor, runs, concurrency, cases, results, baselineRuns, slack, threshold) with
+            { WallClockMs = Math.Round(wall.Elapsed.TotalMilliseconds, 1) };
     }
 
     public static DiagnosticsRepeatReport Build(string executor, int runs, int concurrency, IReadOnlyList<DiagnosticsEvaluationCase> cases,
@@ -143,13 +148,13 @@ public static class DiagnosticsRepeatRunner
         return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(stable, RepositoryToolExecutor.JsonOptions))));
     }
 
-    private static int IntOption(Dictionary<string, string> options, string name, int fallback, int min, int max)
+    internal static int IntOption(Dictionary<string, string> options, string name, int fallback, int min, int max)
     {
         var value = options.TryGetValue(name, out var text) ? int.Parse(text, System.Globalization.CultureInfo.InvariantCulture) : fallback;
         return value >= min && value <= max ? value : throw new ArgumentException($"{name} must be between {min} and {max}.");
     }
 
-    private static double DoubleOption(Dictionary<string, string> options, string name, double fallback)
+    internal static double DoubleOption(Dictionary<string, string> options, string name, double fallback)
     {
         var value = options.TryGetValue(name, out var text) ? double.Parse(text, System.Globalization.CultureInfo.InvariantCulture) : fallback;
         return value > 0 && double.IsFinite(value) ? value : throw new ArgumentException($"{name} must be a positive number.");
@@ -160,7 +165,7 @@ public static class DiagnosticsRepeatRunner
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         for (var index = 0; index < args.Length; index += 2)
             if (index + 1 >= args.Length || !Known.Contains(args[index]) || !result.TryAdd(args[index], args[index + 1]))
-                throw new ArgumentException("Usage: repeat-diagnostics --snapshot-dir <dir> --cases-root <dir> --output-dir <dir> --hmac-key <key> [--executor container-v1|process-v1] [--worker-assembly <dll>] [--snapshot-dir-v2 <dir>] [--runs <n>] [--concurrency <n>] [--baseline-runs <n>] [--latency-slack <fraction>] [--latency-threshold <fraction>]");
+                throw new ArgumentException("Usage: repeat-diagnostics --snapshot-dir <dir> --cases-root <dir> --output-dir <dir> --hmac-key <key> [--executor container-v1|process-v1] [--worker-assembly <dll>] [--snapshot-dir-v2 <dir>] [--snapshot-dir-aos <dir>] [--runs <n>] [--concurrency <n>] [--baseline-runs <n>] [--latency-slack <fraction>] [--latency-threshold <fraction>]");
         foreach (var key in Known.Take(4)) if (!result.ContainsKey(key)) throw new ArgumentException($"Missing {key}.");
         return result;
     }

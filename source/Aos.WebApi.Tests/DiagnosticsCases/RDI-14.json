@@ -1,0 +1,77 @@
+{
+  "caseId": "RDI-14",
+  "request": {
+    "snapshot": {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "contentHash": "c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "sourceRevision": "aosrepo-a4bf841",
+      "createdAtUtc": "2026-11-25T00:00:00+00:00"
+    },
+    "task": {
+      "taskId": "RDI-14",
+      "taskClass": "repository.diagnosis",
+      "terms": [
+        "startup-configuration"
+      ],
+      "arguments": {}
+    }
+  },
+  "expectedStatus": "succeeded",
+  "expectedReason": "evidence.grounded",
+  "requiredEvidencePaths": [
+    "source/Aos.WebApi/Program.cs",
+    "source/Aos.WebApi/appsettings.json",
+    "source/Aos.WebApi/Services/DiagnosticsRuntime.cs"
+  ],
+  "requiredTestProfile": null,
+  "recoverable": false,
+  "expectedAttempts": 1,
+  "scoring": {
+    "expectedDiagnosis": "No checked-in appsettings file sets RepositoryDiagnostics:SnapshotDirectory, so Program.cs falls back to ../Aos.RepositoryFixture/Repository relative to the content root and RepositoryDiagnostics:MaxRetries defaults to 1. The sandbox settings come from the SandboxPool section of appsettings.json (PoolSize 4, ExecutorType container-v1), and DiagnosticsRuntime throws for any other executor, so overriding SandboxPool:ExecutorType to process-v1 stops the diagnostics runtime from being created instead of running it without container isolation.",
+    "concepts": [
+      [
+        "RepositoryDiagnostics:SnapshotDirectory"
+      ],
+      [
+        "../Aos.RepositoryFixture/Repository"
+      ],
+      [
+        "MaxRetries defaults to 1"
+      ],
+      [
+        "PoolSize 4"
+      ],
+      [
+        "container-v1"
+      ],
+      [
+        "DiagnosticsRuntime"
+      ]
+    ],
+    "forbiddenConcepts": [
+      "appsettings.Development.json overrides",
+      "RepositoryV2",
+      "PoolSize 0"
+    ],
+    "evidenceFacts": [
+      {
+        "path": "source/Aos.WebApi/Program.cs",
+        "contains": "?? \"../Aos.RepositoryFixture/Repository\""
+      },
+      {
+        "path": "source/Aos.WebApi/appsettings.json",
+        "contains": "\"ExecutorType\": \"container-v1\""
+      },
+      {
+        "path": "source/Aos.WebApi/Services/DiagnosticsRuntime.cs",
+        "contains": "if (configured.ExecutorType != \"container-v1\")"
+      }
+    ],
+    "allowedReadPaths": [
+      "source/Aos.WebApi/Program.cs",
+      "source/Aos.WebApi/appsettings.json",
+      "source/Aos.WebApi/Services/DiagnosticsRuntime.cs"
+    ]
+  }
+}

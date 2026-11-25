@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "0.1",
+  "executor": "container-v1",
+  "cases": 15,
+  "iterations": 3,
+  "levels": [
+    {
+      "concurrency": 1,
+      "runs": 45,
+      "wallClockMs": 36842.1,
+      "runsPerSecond": 1.221,
+      "stableCases": 15,
+      "cases": 15,
+      "succeeded": 45,
+      "replayed": 45,
+      "planner": {
+        "samples": 45,
+        "p50": 0.2694,
+        "p95": 0.7348,
+        "max": 31.6479
+      },
+      "tool": {
+        "samples": 45,
+        "p50": 87.7465,
+        "p95": 754.4453,
+        "max": 800.9476
+      },
+      "sandbox": {
+        "samples": 45,
+        "p50": 812.3717,
+        "p95": 1652.4331,
+        "max": 1692.24
+      },
+      "stageDriftAlarm": null,
+      "repeatPassed": true
+    },
+    {
+      "concurrency": 2,
+      "runs": 45,
+      "wallClockMs": 19999,
+      "runsPerSecond": 2.25,
+      "stableCases": 15,
+      "cases": 15,
+      "succeeded": 45,
+      "replayed": 45,
+      "planner": {
+        "samples": 45,
+        "p50": 0.2553,
+        "p95": 0.3973,
+        "max": 0.493
+      },
+      "tool": {
+        "samples": 45,
+        "p50": 104.2371,
+        "p95": 780.1958,
+        "max": 834.7493
+      },
+      "sandbox": {
+        "samples": 45,
+        "p50": 854.1809,
+        "p95": 1714.0086,
+        "max": 1806.5737
+      },
+      "stageDriftAlarm": null,
+      "repeatPassed": true
+    },
+    {
+      "concurrency": 4,
+      "runs": 45,
+      "wallClockMs": 13011,
+      "runsPerSecond": 3.459,
+      "stableCases": 15,
+      "cases": 15,
+      "succeeded": 45,
+      "replayed": 45,
+      "planner": {
+        "samples": 45,
+        "p50": 0.2458,
+        "p95": 0.399,
+        "max": 1.17
+      },
+      "tool": {
+        "samples": 45,
+        "p50": 123.2405,
+        "p95": 760.3855,
+        "max": 843.7559
+      },
+      "sandbox": {
+        "samples": 45,
+        "p50": 1035.8254,
+        "p95": 2121.561,
+        "max": 2160.8227
+      },
+      "stageDriftAlarm": null,
+      "repeatPassed": true
+    },
+    {
+      "concurrency": 8,
+      "runs": 45,
+      "wallClockMs": 11692.4,
+      "runsPerSecond": 3.849,
+      "stableCases": 15,
+      "cases": 15,
+      "succeeded": 45,
+      "replayed": 45,
+      "planner": {
+        "samples": 45,
+        "p50": 0.2833,
+        "p95": 0.4495,
+        "max": 0.5279
+      },
+      "tool": {
+        "samples": 45,
+        "p50": 134.782,
+        "p95": 742.4075,
+        "max": 822.9876
+      },
+      "sandbox": {
+        "samples": 45,
+        "p50": 1527.256,
+        "p95": 2936.627,
+        "max": 3285.972
+      },
+      "stageDriftAlarm": null,
+      "repeatPassed": true
+    }
+  ],
+  "unstableAcrossLevels": [],
+  "scaling": {
+    "toolP95Ratio": 0.98,
+    "plannerP95Ratio": 0.61,
+    "sandboxP50Ratio": 1.88,
+    "throughputRatio": 3.15
+  },
+  "gateChecks": [
+    {
+      "name": "level-gates",
+      "passed": true,
+      "detail": "repeat gate passed at concurrency 1/2/4/8"
+    },
+    {
+      "name": "cross-level-stability",
+      "passed": true,
+      "detail": "15 cases produced one outcome signature across all levels"
+    }
+  ],
+  "passed": true
+}

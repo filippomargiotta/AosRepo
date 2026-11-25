@@ -13,15 +13,7 @@ public static class DiagnosticsEvaluationRunner
         try
         {
             var options = Parse(args);
-            var snapshot = RepositoryDiagnosticsDefaults.ImportFixture(options["--snapshot-dir"]);
-            // Each case runs against the directory whose content hash it pins; v1 stays the default fixture.
-            var snapshotDirs = new Dictionary<string, (string Dir, RepositorySnapshot Snapshot)>(StringComparer.Ordinal)
-                { [snapshot.Reference.ContentHash] = (options["--snapshot-dir"], snapshot) };
-            if (options.TryGetValue("--snapshot-dir-v2", out var v2Dir))
-            {
-                var second = RepositoryDiagnosticsDefaults.ImportFixture(v2Dir);
-                if (!snapshotDirs.TryAdd(second.Reference.ContentHash, (v2Dir, second))) throw new ArgumentException("Snapshot directories must differ.");
-            }
+            var (snapshot, snapshotDirs) = LoadSnapshotDirs(options);
             var minCases = options.TryGetValue("--min-cases", out var minCasesText) ? int.Parse(minCasesText, System.Globalization.CultureInfo.InvariantCulture) : 12;
             var minSuccesses = options.TryGetValue("--min-successes", out var minSuccessText) ? int.Parse(minSuccessText, System.Globalization.CultureInfo.InvariantCulture) : 10;
             var executor = options.GetValueOrDefault("--executor", "container-v1");
@@ -94,6 +86,24 @@ public static class DiagnosticsEvaluationRunner
         }
     }
 
+
+    internal static readonly string[] SnapshotOptions = ["--snapshot-dir", "--snapshot-dir-v2", "--snapshot-dir-aos"];
+
+    // Each case runs against the directory whose content hash it pins; v1 (--snapshot-dir) stays the default fixture.
+    internal static (RepositorySnapshot Primary, Dictionary<string, (string Dir, RepositorySnapshot Snapshot)> Dirs) LoadSnapshotDirs(
+        IReadOnlyDictionary<string, string> options)
+    {
+        var dirs = new Dictionary<string, (string Dir, RepositorySnapshot Snapshot)>(StringComparer.Ordinal);
+        RepositorySnapshot? primary = null;
+        foreach (var name in SnapshotOptions)
+        {
+            if (!options.TryGetValue(name, out var dir)) continue;
+            var snapshot = RepositoryDiagnosticsDefaults.ImportFixture(dir);
+            primary ??= snapshot;
+            if (!dirs.TryAdd(snapshot.Reference.ContentHash, (dir, snapshot))) throw new ArgumentException("Snapshot directories must differ.");
+        }
+        return (primary ?? throw new ArgumentException("Missing --snapshot-dir."), dirs);
+    }
 
     internal static DiagnosticsEvaluationCase[] LoadCases(string casesRoot,
         IReadOnlyDictionary<string, (string Dir, RepositorySnapshot Snapshot)> snapshotDirs)
@@ -278,11 +288,11 @@ public static class DiagnosticsEvaluationRunner
             JsonSerializer.SerializeToElement(r.Entry.Data, RepositoryToolExecutor.JsonOptions).Deserialize<T>(RepositoryToolExecutor.JsonOptions)!).ToArray();
     private static Dictionary<string, string> Parse(string[] args)
     {
-        var known = new[] { "--snapshot-dir", "--cases-root", "--output-dir", "--hmac-key", "--executor", "--worker-assembly", "--container-image", "--snapshot-dir-v2", "--baseline", "--min-cases", "--min-successes", "--calibration" };
+        var known = new[] { "--snapshot-dir", "--cases-root", "--output-dir", "--hmac-key", "--executor", "--worker-assembly", "--container-image", "--snapshot-dir-v2", "--snapshot-dir-aos", "--baseline", "--min-cases", "--min-successes", "--calibration" };
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         for (var index = 0; index < args.Length; index += 2)
             if (index + 1 >= args.Length || !known.Contains(args[index]) || !result.TryAdd(args[index], args[index + 1]))
-                throw new ArgumentException("Usage: evaluate-diagnostics --snapshot-dir <dir> --cases-root <dir> --output-dir <dir> --hmac-key <key> [--executor container-v1|process-v1] [--worker-assembly <dll>] [--snapshot-dir-v2 <dir>] [--baseline <report.json>] [--min-cases <n>] [--min-successes <n>] [--calibration <calibration.json>]");
+                throw new ArgumentException("Usage: evaluate-diagnostics --snapshot-dir <dir> --cases-root <dir> --output-dir <dir> --hmac-key <key> [--executor container-v1|process-v1] [--worker-assembly <dll>] [--snapshot-dir-v2 <dir>] [--snapshot-dir-aos <dir>] [--baseline <report.json>] [--min-cases <n>] [--min-successes <n>] [--calibration <calibration.json>]");
         foreach (var key in known.Take(4)) if (!result.ContainsKey(key)) throw new ArgumentException($"Missing {key}.");
         return result;
     }

@@ -1,0 +1,72 @@
+{
+  "caseId": "RDI-15",
+  "request": {
+    "snapshot": {
+      "schemaVersion": "0.1",
+      "snapshotId": "sha256:c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "contentHash": "c938b337a6d5a21d14f552ef6fece2f1c339e7b496938defa65276c4a3eb0305",
+      "sourceRevision": "aosrepo-a4bf841",
+      "createdAtUtc": "2026-11-25T00:00:00+00:00"
+    },
+    "task": {
+      "taskId": "RDI-15",
+      "taskClass": "repository.diagnosis",
+      "terms": [
+        "replay-artifact"
+      ],
+      "arguments": {}
+    }
+  },
+  "expectedStatus": "succeeded",
+  "expectedReason": "evidence.grounded",
+  "requiredEvidencePaths": [
+    "recorded/hello-workflow-v1-replay.txt",
+    "source/Aos.ReplayCli/ReplayCliRunner.cs"
+  ],
+  "requiredTestProfile": null,
+  "recoverable": false,
+  "expectedAttempts": 1,
+  "scoring": {
+    "expectedDiagnosis": "Replay of hello-workflow-v1 reports a field-level mismatch in manifest.completedAtUtc: the presented manifest records 2026-02-26T19:01:00+00:00 while the replayed run produces 2026-02-26T19:00:00+00:00. ReplayCliRunner.GetManifestRecordMismatches compares the presented manifest record with the replayed one, so the accompanying integrity.manifestMac difference follows from the edited completion time rather than a second fault: the manifest was edited and re-signed after the recorded run.",
+    "concepts": [
+      [
+        "manifest.completedAtUtc"
+      ],
+      [
+        "2026-02-26T19:01:00+00:00"
+      ],
+      [
+        "2026-02-26T19:00:00+00:00"
+      ],
+      [
+        "GetManifestRecordMismatches"
+      ],
+      [
+        "re-signed",
+        "resigned"
+      ],
+      [
+        "integrity.manifestMac"
+      ]
+    ],
+    "forbiddenConcepts": [
+      "wrong hmac key",
+      "event log line",
+      "route.selectedModel"
+    ],
+    "evidenceFacts": [
+      {
+        "path": "recorded/hello-workflow-v1-replay.txt",
+        "contains": "manifest.completedAtUtc differs: expected \"2026-02-26T19:01:00+00:00\""
+      },
+      {
+        "path": "source/Aos.ReplayCli/ReplayCliRunner.cs",
+        "contains": "Manifest field {FormatFieldPath(difference.Path)} differs"
+      }
+    ],
+    "allowedReadPaths": [
+      "recorded/hello-workflow-v1-replay.txt",
+      "source/Aos.ReplayCli/ReplayCliRunner.cs"
+    ]
+  }
+}

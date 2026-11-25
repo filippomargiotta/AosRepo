@@ -2,7 +2,7 @@
 
 **Project:** AI-Driven Agentic Orchestration Software (AOC-WebAPI)\
 **Period:** 1 January–31 December 2026\
-**Evidence status date:** 13 November 2026\
+**Evidence status date:** 25 November 2026\
 **Purpose:** working technical-project record for the WBSO administration
 
 This document connects the technical bottlenecks in the original WBSO application to the experiments, failures, implementation decisions, tests, and measurements recorded in this repository. It is not a substitute for the approved application, the hours registration, or advice from the WBSO adviser. Only work actually performed should be entered in the administration.
@@ -341,6 +341,35 @@ The following items belong to the future plan. September's bounded experiments a
   [concurrency-4 report](evidence/2026-11/repeat-c4-report.json), `source/Aos.Core/Models/DiagnosticsDrift.cs`,
   `source/Aos.ReplayCli/DiagnosticsRepeatRunner.cs`, `source/Aos.WebApi.Tests/DiagnosticsDriftTests.cs`. Source is an uncommitted
   working-tree implementation based on `c71984d`.
+- **Hours registration:** maintained separately by the owner; no hours were entered by this task.
+
+## November 2026 (second half) — TC3/TC4/TC5 frozen real-repository demonstration, load report, release gate
+
+- **Date / period:** 14–25 November 2026. **Bottleneck:** TC5 (evaluation) and TC3/TC4 (bounded diagnostics on a real repository).
+- **Uncertainty:** does the bounded diagnostics workflow, built on hand-made fixtures, produce grounded diagnoses on a frozen revision of a
+  real repository, and do outcomes stay identical while concurrency changes the timing on one host?
+- **Prototype:** a curated snapshot of this repository frozen byte-for-byte at commit `a4bf841` (revision `aosrepo-a4bf841`, pinned content
+  hash) with three cases on real code: targeted test selection (RDI-13), Web API startup configuration tracing (RDI-14), and diagnosis of a
+  recorded replay-artifact mismatch (RDI-15). `load-diagnostics` runs the repeat gate at concurrency 1/2/4/8; `scripts/weekly-drift.sh`
+  chains week-over-week regression comparison, stored calibration, and the load report into one release gate.
+- **Negative result / design change:** whole real source files exceed the 4 KiB per-read bound, so the critic rejected them as truncated
+  evidence. The AosRepo playbooks therefore read pinned line ranges, which ties them to the frozen revision.
+- **Observed result:** container gate on 15 cases: v1 13/15, v2 15/15, replay 30/30, no regression against the October baseline, stored
+  calibration held (20 claims, 0 incorrect). Load: 180 runs, all stable, succeeded and replayed with identical outcomes across levels.
+  Throughput rose from 1.22 to 3.85 runs/s (x3.15, flattening after concurrency 4); sandbox p50 rose from 812 to 1527 ms; planner
+  overhead stayed below 1 ms and tool p95 stayed at about 750 ms.
+- **Alternatives considered:** executing real AosRepo tests in the sandbox (rejected before the freeze: requires build/restore inside the
+  container, outside the no-build, no-network profile boundary); importing the whole repository (rejected: exceeds the bounded snapshot limits
+  and would make searches truncate).
+- **Conclusion and next decision:** the workflow transfers to a frozen real revision under the same authority limits, and concurrency affects
+  latency only. Confidence and CUSUM discrimination against real incorrect claims remain untested; a local-model column is the remaining
+  optional November item before the December 1 feature freeze.
+- **Remaining limitation:** curated subset and revision-specific line ranges; RDI-15 uses a deliberately edited artifact; one host; the weekly
+  job has not yet run on a schedule.
+- **Verification:** 197 standard tests passed (10 container skipped); 209 with containers; 22 golden scenarios.
+- **Evidence:** [November deliverable](deliverables/2026-11.md), [evaluation report](evidence/2026-11/evaluation/report.json),
+  [load report](evidence/2026-11/load/load-report.md), `source/Aos.RepositoryFixture/RepositoryAos/`, `scripts/freeze-aos-snapshot.sh`,
+  `source/Aos.ReplayCli/DiagnosticsLoadRunner.cs`, `scripts/weekly-drift.sh`. Source is an uncommitted working-tree implementation based on `a4bf841`.
 - **Hours registration:** maintained separately by the owner; no hours were entered by this task.
 
 ## Update template for each new experiment

@@ -33,10 +33,42 @@ public sealed class DiagnosticsScoringTests
                 Path.GetRelativePath(RepositoryDiagnosticsTests.SnapshotRoot, file))));
     }
 
+    [Fact]
+    public void FixtureAos_IsPinnedToTheFrozenRevisionAndHasNoTestProfiles()
+    {
+        var aos = RepositoryDiagnosticsDefaults.ImportFixture(RepositoryDiagnosticsTests.SnapshotRootAos);
+        Assert.Equal(RepositoryDiagnosticsDefaults.FixtureAosContentHash, aos.Reference.ContentHash);
+        Assert.Equal(RepositoryDiagnosticsDefaults.RevisionAos, aos.Reference.SourceRevision);
+        Assert.Equal(RepositoryDiagnosticsDefaults.CreatedAtAos, aos.Reference.CreatedAtUtc);
+        foreach (var id in new[] { "RDI-13", "RDI-14", "RDI-15" }) Assert.Equal(Case(id).Request.Snapshot, aos.Reference);
+        // Profiles are pinned to the packaged v1 fixture, so no profile can run against the AosRepo snapshot.
+        var packaged = RepositoryDiagnosticsDefaults.ImportFixture(RepositoryDiagnosticsTests.SnapshotRoot).Reference.ContentHash;
+        Assert.All(RepositoryDiagnosticsDefaults.Profiles(packaged, "/worker.dll"), p => Assert.NotEqual(aos.Reference.ContentHash, p.SnapshotHash));
+        Assert.All(aos.Paths, path => Assert.True(path == "README.md" || path.StartsWith("source/", StringComparison.Ordinal) ||
+            path.StartsWith("recorded/", StringComparison.Ordinal), path));
+    }
+
+    [Fact]
+    public void FixtureAos_ProfileRequestIsDeniedBySnapshotBinding()
+    {
+        var aos = RepositoryDiagnosticsDefaults.ImportFixture(RepositoryDiagnosticsTests.SnapshotRootAos);
+        var packaged = RepositoryDiagnosticsDefaults.ImportFixture(RepositoryDiagnosticsTests.SnapshotRoot).Reference.ContentHash;
+        var tools = new RepositoryToolExecutor(aos, RepositoryDiagnosticsDefaults.Profiles(packaged, Path.Combine(AppContext.BaseDirectory, "Aos.SandboxWorker.dll")),
+            new PackagedRepositoryTestRunner());
+        var input = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+            { ["snapshotId"] = aos.Reference.SnapshotId, ["snapshotHash"] = aos.Reference.ContentHash, ["profileId"] = "pricing.focused" });
+        var result = tools.Execute(new ToolExecutionRequest("run-aos", "inv-1", new ToolRef("repo.test", "1.0"), "repo.test", input, "unused-token", DateTimeOffset.UnixEpoch));
+        Assert.Equal("denied", result.Status);
+        Assert.Equal("repo.profile.snapshot_mismatch", result.Error);
+    }
+
     [Theory]
     [InlineData("RDI-03")]
     [InlineData("RDI-04")]
     [InlineData("RDI-05")]
+    [InlineData("RDI-13")]
+    [InlineData("RDI-14")]
+    [InlineData("RDI-15")]
     public void NewCases_ScoreFullyOnRecordedEvidenceWithoutUnrelatedReads(string id)
     {
         var (scenario, outcome, tools) = Recorded(id);
