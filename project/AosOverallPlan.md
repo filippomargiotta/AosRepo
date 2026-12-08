@@ -4,7 +4,7 @@ This file captures the month-by-month plan to implement **AocWebApi** (Agentic O
 
 The September–December usefulness track is specified in `project/RealWorldValidationPlan.md`: one bounded, audited repository-diagnostics demonstrator must reach measurable acceptance gates by December 15.
 
-The WBSO technical challenge and experiment trail is maintained in `project/WbsoTechnicalChallengesEvidence.md`, mapped to the approved TC1–TC5 bottlenecks and repository evidence.
+The WBSO technical challenge and experiment trail is maintained in `project/Update-20261014/WbsoTechnicalChallengesEvidence.md`, mapped to the approved TC1–TC5 bottlenecks and repository evidence.
 
 ---
 

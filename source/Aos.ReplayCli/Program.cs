@@ -9,6 +9,9 @@ if (args.Length > 0 && string.Equals(args[0], "repeat-diagnostics", StringCompar
 if (args.Length > 0 && string.Equals(args[0], "load-diagnostics", StringComparison.OrdinalIgnoreCase))
     return await DiagnosticsLoadRunner.RunAsync(args[1..], Console.Out, Console.Error, CancellationToken.None);
 
+if (args.Length > 0 && string.Equals(args[0], "demo-diagnostics", StringComparison.OrdinalIgnoreCase))
+    return await DiagnosticsDemoRunner.RunAsync(args[1..], Console.Out, Console.Error, CancellationToken.None);
+
 if (args.Length > 0 && string.Equals(args[0], "evaluate", StringComparison.OrdinalIgnoreCase))
 {
     return await GoldenEvaluationRunner.RunAsync(args[1..], Console.Out, Console.Error, CancellationToken.None);

@@ -157,6 +157,24 @@ with the stored calibration, the load report, a container-cleanup check, and one
 `artifacts/weekly/history.tsv`. It exits non-zero if any gate fails or tracked files are modified (`--allow-dirty` overrides).
 Scheduling is left to the operator (for example a weekly crontab entry); remote CI remains deferred.
 
+## Scripted demonstration (December)
+
+`scripts/demo.sh` is the reviewer-facing demonstration (RealWorldValidationPlan, "December demonstration"). It needs the
+worker image (or `--build-image`) and a running OrbStack/Docker runtime, and takes about 20 seconds after the build.
+
+```bash
+scripts/demo.sh                 # add --build-image on a fresh machine, --no-build to reuse a Release build
+```
+
+The script checks prerequisites and calls `Aos.ReplayCli demo-diagnostics` (`DiagnosticsDemoRunner`), which accepts the
+`evaluate-diagnostics` options and requires all three snapshot directories. It runs all fifteen cases live with Planner v1 and v2
+on `container-v1`, then narrates from the signed event logs: (1) evidence-grounded diagnoses (RDI-13 on the frozen AosRepo snapshot, RDI-01);
+(2) RDI-06 failing under v1 and recovering under v2 with one narrower test profile; (3) path-traversal, write/shell and
+network requests denied (RDI-09/10/11); (4) replay without repository or tool access (RDI-12 deletes its snapshot first;
+RDI-13 is replayed from an isolated copy), plus a tamper check where one changed character must fail verification;
+(5) the v1-vs-v2 comparison and gate checks. Every step is asserted; exit code 0 means the demonstration held.
+Output is kept under `artifacts/demo/<timestamp>/` (git-ignored). The local-model comparison column is not included.
+
 ## Router API
 
 The API also exposes a deterministic router decision endpoint backed by configured model candidates and weighted routing scores.

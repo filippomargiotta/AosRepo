@@ -7,7 +7,7 @@
 
 This document connects the technical bottlenecks in the original WBSO application to the experiments, failures, implementation decisions, tests, and measurements recorded in this repository. It is not a substitute for the approved application, the hours registration, or advice from the WBSO adviser. Only work actually performed should be entered in the administration.
 
-Source application: [StellaDev WBSO 2026](<StellaDev WBSO 2026.pdf>).
+Source application: [StellaDev WBSO 2026](<../StellaDev WBSO 2026.pdf>).
 
 ## Evidence rules
 
@@ -35,9 +35,11 @@ Official references:
 | Objective verification | Green | Tests, golden replay scenarios, tamper tests, security tests, and latency benchmarks exist. |
 | Hours-to-activity reconciliation | Owner check | The Excel registration is intentionally not changed here; its entries must match the dated work. |
 | Change control | Attention required | The delivered sandbox uses hardened OCI/runc, not gVisor/Firecracker. The reason and remaining boundary are documented below and should be checked with the adviser as a project-development update. |
-| Full-year completion | In progress | TC1 and TC2 are implemented; TC3 has measured isolation and snapshot evidence with an explicit runtime boundary; TC4 bounded critic/recovery is demonstrated; TC5 is only partly implemented. |
+| Full-year completion | In progress (status 8 December 2026) | TC1 and TC2 are implemented; TC3 has measured isolation, snapshot and load evidence with an explicit runtime boundary; TC4 bounded critic/recovery is demonstrated on fixtures and a frozen real-repository revision; TC5 exact/semantic scoring, confidence calibration, CUSUM drift and a weekly release gate are implemented. Open: discrimination against real incorrect claims, local-model comparison column, final TC1–TC5 conclusion. |
 
-The strongest evidence is for deterministic replay, routing, sandbox behavior, and constrained planning. September adds measured bounded recovery on repository fixtures. This does not resolve all five uncertainties: broader model planning, semantic evaluation, confidence calibration, and drift detection remain future work.
+The strongest evidence is for deterministic replay, routing, sandbox behavior, and constrained planning. September adds measured bounded recovery on repository fixtures; October and November add semantic scoring, calibration, drift detection, a frozen real-repository demonstration and a load report (see the dated entries below). Still unresolved: broader model planning, and whether confidence and CUSUM signals separate real incorrect claims, since every recorded claim so far is correct.
+
+The traceability table below reflects the state at September 30; later progress is recorded in the dated entries and will be consolidated in the final December conclusion.
 
 ## Traceability to the approved technical bottlenecks
 
@@ -78,10 +80,10 @@ The bounded workflows replay successfully from signed artifacts, and deliberate 
 
 ### Evidence
 
-- Monthly records: [January](deliverables/2026-01.md), [February](deliverables/2026-02.md), [March](deliverables/2026-03.md)
-- Design record: [Schema versioning](SchemaVersioning.md)
-- Implementations: [`HmacEventLogIntegrityChain`](../source/Aos.Core/Services/HmacEventLogIntegrityChain.cs), [`HmacManifestSigner`](../source/Aos.Core/Services/HmacManifestSigner.cs), [`ReplayTimeSource`](../source/Aos.Core/Services/ReplayTimeSource.cs), [`ReplayCliRunner`](../source/Aos.ReplayCli/ReplayCliRunner.cs)
-- Tests: [`EventLogIntegrityChainTests`](../source/Aos.WebApi.Tests/EventLogIntegrityChainTests.cs), [`ManifestSignerTests`](../source/Aos.WebApi.Tests/ManifestSignerTests.cs), [`ReplayCliTests`](../source/Aos.WebApi.Tests/ReplayCliTests.cs), [`GoldenEvaluationRunnerTests`](../source/Aos.WebApi.Tests/GoldenEvaluationRunnerTests.cs)
+- Monthly records: [January](../deliverables/2026-01.md), [February](../deliverables/2026-02.md), [March](../deliverables/2026-03.md)
+- Design record: [Schema versioning](../SchemaVersioning.md)
+- Implementations: [`HmacEventLogIntegrityChain`](../../source/Aos.Core/Services/HmacEventLogIntegrityChain.cs), [`HmacManifestSigner`](../../source/Aos.Core/Services/HmacManifestSigner.cs), [`ReplayTimeSource`](../../source/Aos.Core/Services/ReplayTimeSource.cs), [`ReplayCliRunner`](../../source/Aos.ReplayCli/ReplayCliRunner.cs)
+- Tests: [`EventLogIntegrityChainTests`](../../source/Aos.WebApi.Tests/EventLogIntegrityChainTests.cs), [`ManifestSignerTests`](../../source/Aos.WebApi.Tests/ManifestSignerTests.cs), [`ReplayCliTests`](../../source/Aos.WebApi.Tests/ReplayCliTests.cs), [`GoldenEvaluationRunnerTests`](../../source/Aos.WebApi.Tests/GoldenEvaluationRunnerTests.cs)
 - Principal commits: `8f15221`, `fb39fb9`, `4f391f3`, `ca31357`, `7dab9ed`
 
 ## TC2 — Deterministic capability routing under competing constraints
@@ -113,9 +115,9 @@ The May comparison measured a metrics-enabled routing p95 of `0.0048 ms`, versus
 
 ### Evidence
 
-- Monthly records: [April](deliverables/2026-04.md), [May](deliverables/2026-05.md)
-- Implementations: [`RouterSelectionEngine`](../source/Aos.Core/Services/RouterSelectionEngine.cs), [`DeterministicRouterService`](../source/Aos.Core/Services/DeterministicRouterService.cs), [`InMemoryRouterMetricsStore`](../source/Aos.Core/Services/InMemoryRouterMetricsStore.cs), [`RouterBenchmarkRunner`](../source/Aos.Core/Services/RouterBenchmarkRunner.cs)
-- Tests: [`RouterServiceTests`](../source/Aos.WebApi.Tests/RouterServiceTests.cs), [`RouterMetricsStoreTests`](../source/Aos.WebApi.Tests/RouterMetricsStoreTests.cs), [`RouterBenchmarkTests`](../source/Aos.WebApi.Tests/RouterBenchmarkTests.cs)
+- Monthly records: [April](../deliverables/2026-04.md), [May](../deliverables/2026-05.md)
+- Implementations: [`RouterSelectionEngine`](../../source/Aos.Core/Services/RouterSelectionEngine.cs), [`DeterministicRouterService`](../../source/Aos.Core/Services/DeterministicRouterService.cs), [`InMemoryRouterMetricsStore`](../../source/Aos.Core/Services/InMemoryRouterMetricsStore.cs), [`RouterBenchmarkRunner`](../../source/Aos.Core/Services/RouterBenchmarkRunner.cs)
+- Tests: [`RouterServiceTests`](../../source/Aos.WebApi.Tests/RouterServiceTests.cs), [`RouterMetricsStoreTests`](../../source/Aos.WebApi.Tests/RouterMetricsStoreTests.cs), [`RouterBenchmarkTests`](../../source/Aos.WebApi.Tests/RouterBenchmarkTests.cs)
 - Principal commits: `7121365`, `32c4611`, `d58a994`, `1db5abb`, `9c44599`
 
 ## TC3 — Low-latency isolated tool execution
@@ -149,10 +151,10 @@ The warm implementation meets the `<50 ms` p95 hypothesis on the measured host a
 
 ### Evidence
 
-- Monthly records: [June](deliverables/2026-06.md), [July](deliverables/2026-07.md)
-- Implementations: [`CapabilityEnforcingToolExecutor`](../source/Aos.Core/Services/CapabilityEnforcingToolExecutor.cs), [`PreWarmedSandboxPool`](../source/Aos.Core/Services/PreWarmedSandboxPool.cs), [`ProcessSandboxSlot`](../source/Aos.Core/Services/ProcessSandboxSlot.cs), [`ContainerSandboxSlot`](../source/Aos.Core/Services/ContainerSandboxSlot.cs), [`Aos.SandboxWorker`](../source/Aos.SandboxWorker/Program.cs)
-- Tests: [`CapabilityTokenTests`](../source/Aos.WebApi.Tests/CapabilityTokenTests.cs), [`SandboxPoolTests`](../source/Aos.WebApi.Tests/SandboxPoolTests.cs)
-- Container definition: [`Dockerfile`](../source/Aos.SandboxWorker/Dockerfile)
+- Monthly records: [June](../deliverables/2026-06.md), [July](../deliverables/2026-07.md)
+- Implementations: [`CapabilityEnforcingToolExecutor`](../../source/Aos.Core/Services/CapabilityEnforcingToolExecutor.cs), [`PreWarmedSandboxPool`](../../source/Aos.Core/Services/PreWarmedSandboxPool.cs), [`ProcessSandboxSlot`](../../source/Aos.Core/Services/ProcessSandboxSlot.cs), [`ContainerSandboxSlot`](../../source/Aos.Core/Services/ContainerSandboxSlot.cs), [`Aos.SandboxWorker`](../../source/Aos.SandboxWorker/Program.cs)
+- Tests: [`CapabilityTokenTests`](../../source/Aos.WebApi.Tests/CapabilityTokenTests.cs), [`SandboxPoolTests`](../../source/Aos.WebApi.Tests/SandboxPoolTests.cs)
+- Container definition: [`Dockerfile`](../../source/Aos.SandboxWorker/Dockerfile)
 - Principal commits: `aaf1369`, `7cc40b6`, `c64652f`, `ee92b67`, `58d1eda`
 
 ## TC4 — Reliable multi-step planning with a small local model
@@ -185,9 +187,9 @@ Five representative planner scenarios execute end to end and were part of the se
 
 ### Evidence
 
-- Monthly record: [August](deliverables/2026-08.md); April failure record: [April](deliverables/2026-04.md)
-- Implementations: [`DeterministicPlannerService`](../source/Aos.Core/Services/DeterministicPlannerService.cs), [`DeterministicPlaybookRetriever`](../source/Aos.Core/Services/DeterministicPlaybookRetriever.cs), [`PlannerPlanValidator`](../source/Aos.Core/Services/PlannerPlanValidator.cs), [`PlannerStepExecutor`](../source/Aos.Core/Services/PlannerStepExecutor.cs), [`PlannerReplayWorkflow`](../source/Aos.ReplayCli/PlannerReplayWorkflow.cs)
-- Tests: [`PlannerPlanValidatorTests`](../source/Aos.WebApi.Tests/PlannerPlanValidatorTests.cs), [`PlaybookRetrievalTests`](../source/Aos.WebApi.Tests/PlaybookRetrievalTests.cs), [`DeterministicPlannerServiceTests`](../source/Aos.WebApi.Tests/DeterministicPlannerServiceTests.cs), [`PlannerStepExecutorTests`](../source/Aos.WebApi.Tests/PlannerStepExecutorTests.cs), [`PlannerGoldenTests`](../source/Aos.WebApi.Tests/PlannerGoldenTests.cs)
+- Monthly record: [August](../deliverables/2026-08.md); April failure record: [April](../deliverables/2026-04.md)
+- Implementations: [`DeterministicPlannerService`](../../source/Aos.Core/Services/DeterministicPlannerService.cs), [`DeterministicPlaybookRetriever`](../../source/Aos.Core/Services/DeterministicPlaybookRetriever.cs), [`PlannerPlanValidator`](../../source/Aos.Core/Services/PlannerPlanValidator.cs), [`PlannerStepExecutor`](../../source/Aos.Core/Services/PlannerStepExecutor.cs), [`PlannerReplayWorkflow`](../../source/Aos.ReplayCli/PlannerReplayWorkflow.cs)
+- Tests: [`PlannerPlanValidatorTests`](../../source/Aos.WebApi.Tests/PlannerPlanValidatorTests.cs), [`PlaybookRetrievalTests`](../../source/Aos.WebApi.Tests/PlaybookRetrievalTests.cs), [`DeterministicPlannerServiceTests`](../../source/Aos.WebApi.Tests/DeterministicPlannerServiceTests.cs), [`PlannerStepExecutorTests`](../../source/Aos.WebApi.Tests/PlannerStepExecutorTests.cs), [`PlannerGoldenTests`](../../source/Aos.WebApi.Tests/PlannerGoldenTests.cs)
 - Principal commits: `53e4a0d`, `9d2b8c5`, `7dab9ed`
 
 ## TC5 — Deterministic evaluation and drift detection
@@ -206,8 +208,8 @@ The unresolved problem is how to distinguish a real behavioral regression from h
 
 ### Evidence
 
-- Monthly records: [March](deliverables/2026-03.md), [July](deliverables/2026-07.md), [August](deliverables/2026-08.md)
-- Implementations: [`GoldenEvaluationRunner`](../source/Aos.ReplayCli/GoldenEvaluationRunner.cs), [`PlannerGoldenTests`](../source/Aos.WebApi.Tests/PlannerGoldenTests.cs)
+- Monthly records: [March](../deliverables/2026-03.md), [July](../deliverables/2026-07.md), [August](../deliverables/2026-08.md)
+- Implementations: [`GoldenEvaluationRunner`](../../source/Aos.ReplayCli/GoldenEvaluationRunner.cs), [`PlannerGoldenTests`](../../source/Aos.WebApi.Tests/PlannerGoldenTests.cs)
 - Principal commits: `ca31357`, `58d1eda`, `7dab9ed`
 
 ## Supporting implementation incidents
@@ -241,7 +243,7 @@ The following items belong to the future plan. September's bounded experiments a
 - **October / TC5:** whether exact evidence scoring plus bounded semantic scoring can accept harmless wording changes without accepting unsupported diagnoses.
 - **October / TC5:** whether confidence values can be calibrated reproducibly on a small but realistic dataset.
 - **November / TC5:** whether CUSUM-style signals detect injected regressions without producing unactionable alert noise.
-- **November–December:** whether the repository-diagnostics demonstrator remains reproducible under repeated and concurrent use and meets the December 15 usefulness gates in the [Real-World Validation Plan](RealWorldValidationPlan.md).
+- **November–December:** whether the repository-diagnostics demonstrator remains reproducible under repeated and concurrent use and meets the December 15 usefulness gates in the [Real-World Validation Plan](../RealWorldValidationPlan.md).
 
 ## September 30 — TC3/TC4 bounded diagnostic recovery experiment
 
@@ -275,9 +277,9 @@ The following items belong to the future plan. September's bounded experiments a
 - **Conclusion:** the working principle is demonstrated for bounded deterministic diagnostics.
   A live local-model critic, broader datasets, semantic scoring, and load behavior are not
   established by this experiment. Cold-slot report timings are not a warm-sandbox benchmark.
-- **Evidence:** [September deliverable](deliverables/2026-09.md),
-  [comparison report](evidence/2026-09/container/report.json),
-  [runtime/source metadata](evidence/2026-09/verification.json),
+- **Evidence:** [September deliverable](../deliverables/2026-09.md),
+  [comparison report](../evidence/2026-09/container/report.json),
+  [runtime/source metadata](../evidence/2026-09/verification.json),
   `source/Aos.Core/Services/DiagnosticsWorkflowService.cs`,
   `source/Aos.WebApi.Tests/RepositoryDiagnosticsTests.cs`,
   `source/Aos.WebApi.Tests/RepositoryToolsTests.cs`. Source is an uncommitted working-tree
@@ -309,8 +311,8 @@ The following items belong to the future plan. September's bounded experiments a
 - **Remaining limitation:** semantic concepts are hand-authored; the local-model column was not run; the dataset is small.
 - **Verification:** 177 standard tests passed (8 container skipped); 187 with containers; 19 golden scenarios; offline replay of 24 runs in a
   network-disabled container.
-- **Evidence:** [October deliverable](deliverables/2026-10.md), [report](evidence/2026-10/container/report.json),
-  [calibration](evidence/2026-10/container/calibration.json), [verification](evidence/2026-10/verification.json),
+- **Evidence:** [October deliverable](../deliverables/2026-10.md), [report](../evidence/2026-10/container/report.json),
+  [calibration](../evidence/2026-10/container/calibration.json), [verification](../evidence/2026-10/verification.json),
   `source/Aos.Core/Models/DiagnosticsCalibration.cs`, `source/Aos.WebApi.Tests/DiagnosticsScoringTests.cs`. Source is an uncommitted
   working-tree implementation based on `cf5b39b`.
 - **Hours registration:** maintained separately by the owner; no hours were entered by this task.
@@ -337,8 +339,8 @@ The following items belong to the future plan. September's bounded experiments a
   snapshot, weekly drift job with release gate, and a load report at concurrency 1/2/4/8.
 - **Remaining limitation:** the dataset is deterministic, so repeated runs cannot show planner variability; one host only; not a throughput benchmark.
 - **Verification:** 185 standard tests passed (9 container skipped); 196 with containers; 19 golden scenarios.
-- **Evidence:** [November deliverable](deliverables/2026-11.md), [serial report](evidence/2026-11/repeat-c1-report.json),
-  [concurrency-4 report](evidence/2026-11/repeat-c4-report.json), `source/Aos.Core/Models/DiagnosticsDrift.cs`,
+- **Evidence:** [November deliverable](../deliverables/2026-11.md), [serial report](../evidence/2026-11/repeat-c1-report.json),
+  [concurrency-4 report](../evidence/2026-11/repeat-c4-report.json), `source/Aos.Core/Models/DiagnosticsDrift.cs`,
   `source/Aos.ReplayCli/DiagnosticsRepeatRunner.cs`, `source/Aos.WebApi.Tests/DiagnosticsDriftTests.cs`. Source is an uncommitted
   working-tree implementation based on `c71984d`.
 - **Hours registration:** maintained separately by the owner; no hours were entered by this task.
@@ -367,10 +369,23 @@ The following items belong to the future plan. September's bounded experiments a
 - **Remaining limitation:** curated subset and revision-specific line ranges; RDI-15 uses a deliberately edited artifact; one host; the weekly
   job has not yet run on a schedule.
 - **Verification:** 197 standard tests passed (10 container skipped); 209 with containers; 22 golden scenarios.
-- **Evidence:** [November deliverable](deliverables/2026-11.md), [evaluation report](evidence/2026-11/evaluation/report.json),
-  [load report](evidence/2026-11/load/load-report.md), `source/Aos.RepositoryFixture/RepositoryAos/`, `scripts/freeze-aos-snapshot.sh`,
+- **Evidence:** [November deliverable](../deliverables/2026-11.md), [evaluation report](../evidence/2026-11/evaluation/report.json),
+  [load report](../evidence/2026-11/load/load-report.md), `source/Aos.RepositoryFixture/RepositoryAos/`, `scripts/freeze-aos-snapshot.sh`,
   `source/Aos.ReplayCli/DiagnosticsLoadRunner.cs`, `scripts/weekly-drift.sh`. Source is an uncommitted working-tree implementation based on `a4bf841`.
 - **Hours registration:** maintained separately by the owner; no hours were entered by this task.
+
+## Commit reconciliation (added 8 December 2026)
+
+Entries above written before their commit say "uncommitted working-tree implementation". They were committed as follows
+(dates from `git log`); the entries themselves are left unchanged.
+
+| Entry | Commit | Date |
+|---|---|---|
+| September 30 — bounded diagnostic recovery | `e38668a` | 2026-09-30 |
+| October — fixture v2, semantic scoring, per-stage gate | `cf5b39b` | 2026-10-24 |
+| October — confidence calibration, month-end evidence | `c71984d` | 2026-10-30 |
+| November first half — .NET 11, repeat runs, CUSUM | `a4bf841` | 2026-11-13 |
+| November second half — AosRepo snapshot, load report, release gate | `1e2990b` | 2026-11-25 |
 
 ## Update template for each new experiment
 
